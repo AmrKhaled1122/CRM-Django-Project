@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<br>
+<h3 style="padding-left: 50px;">Welcome to the Dashboard page, <b>{{user}}!</b></h3>
+<hr style="border: 1px solid #000; margin: 20px 0px;">
+
+<div class="container my-3">
+  <div class="d-flex justify-content-between align-items-center">
+
+    <!-- Create Record Button -->
+    <a href="{% url 'createrecord' %}" class="btn btn-outline-primary">
+      <i class="fa fa-plus" aria-hidden="true"></i> Create Record
+    </a>
+
+    {% include 'parts/alerts.html' %}
+    
+    <!-- Search Form -->
+    <form action="{% url 'search' %}" method="get" class="d-flex ms-3" style="max-width: 800px; width: 100%;">
+      <input type="search" name="query" placeholder="Search" 
+             class="form-control me-2">
+      <button type="submit" class="btn btn-outline-dark">
+        Search
+      </button>
+    </form>
+
+  </div>
+</div>
+
+<hr style="border: 1px solid #000; margin: 20px 0px;">
+
+
+
+ <div class="text-center">
+
+    <table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">First Name</th>
+      <th scope="col">Last Name</th>
+      <th scope="col">Category</th>
+      <th scope="col">Phone</th>
+      <th scope="col">Address</th>
+      <th scope="col">Tall</th>
+      <th scope="col">weight</th>
+      <th scope="col">Creation Time</th>
+      <th scope="col">view</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    {% if record %}
+    {% for record in record %}
+    <tr>
+      <td>{{record.id}}</td>
+      <td>{{record.first_name}}</td>
+      <td>{{record.last_name}}</td>
+      <td>{{record.category}}</td>
+      <td>{{record.phone}}</td>
+      <td>{{record.address}}</td>
+      <td>{{record.tall}}</td>
+      <td>{{record.weight}}</td>
+      <td>{{record.created_at}}</td>
+      <td><a href="{% url 'view_record' record.id %}" class="btn btn-outline-primary btn-sm">view</a></td>
+
+    
+    </tr>
+    {% endfor %}
+    {% else %}
+    <tr>
+      <td colspan="110" class="text-center">
+        <h5>You don't have any records yet.</h5>
+      </td>
+    </tr>
+    {% endif %}
+  </tbody>
+</table>
+ </div>
+
+{% endblock %}

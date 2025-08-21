@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+<div class="cart" style="padding-left: 100px; padding-top: 100px;">
+    <h1>{{record.first_name|capfirst}} {{record.last_name|capfirst}}</h1>
+    <br>
+    <h3>
+        <p><strong>ID: </strong> {{record.id}} </p>
+        <!-- <p><strong>Full Name: </strong> {{record.first_name|capfirst}} {{record.last_name|capfirst}} </p> -->
+        <p><strong>Phone: </strong> {{record.phone}} </p>
+        <p><strong>Category: </strong> {{record.category}} </p>
+        <p><strong>Address: </strong> {{record.address}} </p>
+        <p><strong>Weight: </strong> {{record.weight}} </p>
+        <p><strong>Tall: </strong> {{record.tall}} </p>
+        <p><strong>Date: </strong> {{record.created_at}} </p>
+
+    </h3>
+    <a href="{% url 'update_record' record.id %}" class="btn btn-outline-dark">Update</a>
+    <a href="{% url 'delete_record' record.id %}" onclick="return confirm('Are you sure you want to delete this record?')" class="btn btn-outline-danger">Delete</a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,27 @@
+<div class="message-container text-center">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message-box">
+                <div {% if message.tags %}class="alert alert-{{ message.tags }}"{% endif %} role="alert">
+                    {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}Error: {% endif %}
+                    <h5><b>{{ message }}</b></h5>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Wait 3 seconds then fade out messages
+        setTimeout(() => {
+            document.querySelectorAll(".message-box").forEach((msg) => {
+                msg.style.transition = "opacity 1s ease";  // smooth fade
+                msg.style.opacity = "0";
+
+                // remove from DOM after fade
+                setTimeout(() => msg.remove(), 2000);
+            });
+        }, 3000);
+    });
+</script>
