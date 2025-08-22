@@ -2,6 +2,16 @@
 
 A **Client Relationship Management (CRM)** web application built with Django that allows users to efficiently manage client information.
 
+---
+
+## 🚀 Live Demo
+**Try it online:** [amr1122.pythonanywhere.com](https://amr1122.pythonanywhere.com/)
+
+> ⚠️ **Demo Notice:** This instance is for testing only.
+
+
+---
+
 ## Features
 
 - 🔐 **User Authentication**  
@@ -20,4 +30,4 @@ A **Client Relationship Management (CRM)** web application built with Django tha
   Restricted access to protect sensitive data.
 
 - 🔔 **User Notifications**  
-  Implemented Django messages framework for interactive feedback.
+  Implemented Django messages f
