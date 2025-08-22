@@ -53,11 +53,6 @@ def my_login(request):
 
     return render(request, 'web/Login.html', context)        
 
-@login_required(login_url='login')
-def dashboard(request):
-    records = record.objects.all() 
-    return render(request, 'web/dashboard.html', context={'record':records})
-
 
 
 @login_required(login_url='login')
@@ -66,54 +61,52 @@ def creat_record(request):
     if request.method == 'POST':
         form = CreateRecordForm(request.POST)
         if form.is_valid():
-            form.save()
+            record_obj = form.save(commit=False)
+            record_obj.user = request.user
+            record_obj.save()
             messages.success(request, 'Record created successfully.')
             return redirect('dashboard')
-        
     else:
         form = CreateRecordForm()
-
-    context ={
-        'form':form
-    }
-
+    context = {'form': form}
     return render(request, 'web/creat-record.html', context=context)
 
 
 @login_required(login_url='login')
 def view_record(request, record_id):
-    all_records = get_object_or_404(record, id = record_id)
-    context={
-        'record':all_records
-    }
-
+    record_obj = get_object_or_404(record, id=record_id, user=request.user)
+    context = {'record': record_obj}
     return render(request, 'web/view_record.html', context)
-
 
 @login_required(login_url='login')
 def update_record(request, record_id):
-    Record = get_object_or_404(record, id = record_id)
-    form = UpdateRecordForm(instance=Record)
+    record_obj = get_object_or_404(record, id=record_id, user=request.user)
+    form = UpdateRecordForm(instance=record_obj)
     if request.method == 'POST':
-        form = UpdateRecordForm(request.POST, instance=Record)
+        form = UpdateRecordForm(request.POST, instance=record_obj)
         if form.is_valid():
             form.save()
             messages.success(request, 'Record updated successfully.')
             return redirect('dashboard')
-        
-    context = {
-        'form':form
-    }
-    
+    context = {'form': form}
     return render(request, 'web/update_record.html', context)
-    
+
 @login_required(login_url='login')
 def delete_record(request, record_id):
-    Record = get_object_or_404(record, id = record_id)
-    Record.delete()
+    record_obj = get_object_or_404(record, id=record_id, user=request.user)
+    record_obj.delete()
     messages.success(request, 'Record deleted successfully.')
     return redirect('dashboard')
 
+
+    
+
+
+
+@login_required(login_url='login')
+def dashboard(request):
+    records = record.objects.filter(user=request.user)
+    return render(request, 'web/dashboard.html', context={'record': records})
 
 logger=logging.getLogger(__name__)
 @login_required(login_url='login')
@@ -122,11 +115,13 @@ def search(request):
     results = []
     try:
         if query:
-            results = record.objects.filter(Q(first_name__icontains=query)| Q(id__icontains=query))
+            results = record.objects.filter(
+                Q(user=request.user) & 
+                (Q(first_name__icontains=query) | Q(id__icontains=query))
+            )
     except Exception as e:
         logger.error('Error during search: %s', e)
-    
-    return render(request, 'web/search.html', context={'results':results, 'query':query} )
+    return render(request, 'web/search.html', context={'results': results, 'query': query})
 
 
 def my_logout(request):
@@ -136,3 +131,5 @@ def my_logout(request):
 
 def custom_page_not_found_view(request, exception):
     return render(request, 'web/404.html', status=404)
+
+
